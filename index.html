@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutureFamily</title>
+    <style>
+        /* Define the new primary color for easier changes */
+        :root {
+            --neon-red: #ff0000;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            /* Keeps the original background GIF */
+            background: url('https://i.pinimg.com/originals/51/ae/a3/51aea3393b8234a1e69d8713a0a58bc3.gif') no-repeat center center fixed;
+            background-size: cover;
+            font-family: 'Courier New', Courier, monospace;
+            color: var(--neon-red); /* Changed to RED */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            flex-direction: column;
+            text-align: center;
+        }
+        .image-container img {
+            /* Changed width from 750px to 550px */
+            width: 550px; 
+            height: auto;
+            border: 2px solid var(--neon-red); /* Changed to RED */
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(255, 0, 0, 0.7); /* Changed to RED shadow */
+            object-fit: cover; 
+        }
+        .info {
+            margin-top: 20px;
+            font-size: 1.5em;
+            color: var(--neon-red); /* Changed to RED */
+            text-shadow: 0px 0px 8px var(--neon-red), 0px 0px 15px var(--neon-red), 0px 0px 25px var(--neon-red); /* Changed to RED shadow */
+            letter-spacing: 4.5px; 
+        }
+        .info strong {
+            display: block; 
+            margin-top: 5px;
+        }
+        .text {
+            margin-top: 20px;
+            font-size: 3em; 
+            color: var(--neon-red); /* Changed to RED */
+            text-shadow: 0px 0px 8px var(--neon-red), 0px 0px 15px var(--neon-red), 0px 0px 25px var(--neon-red); /* Changed to RED shadow */
+            letter-spacing: 4.5px; 
+        }
+    </style>
+</head>
+<body>
+    <div class="image-container">
+        <img src="https://media.discordapp.net/attachments/839738378634657792/1422419453248802908/B6BCD783-A279-4288-AE3B-AC42296A8859.jpg?ex=68dc9ad8&is=68db4958&hm=7a6ceeb70cb16e327f7faa5f9e498211e0129ee932ca8bc16c29126904c23d8f" alt="Discord Image">
+    </div>
+    
+    <audio autoplay loop>
+        <source src="https://tragic-apricot-glrwspme7d.edgeone.app/يلعب%20بنار%20حرق%20روحه%20صدى%20فضي%20-%20Ranzled.%20-%20SoundLoadMate.com.mp3" type="audio/mpeg">
+        Your browser does not support the audio element.
+    </audio>
+
+    <div class="info" id="ip-info">
+        <strong>IP: <span id="ip">Loading...</span></strong>
+        <strong>City: <span id="city"></span></strong>
+        <strong>Region: <span id="region"></span></strong>
+        <strong>Country: <span id="country"></span></strong>
+        <strong>Location: <span id="loc"></span></strong>
+        <strong>Organization: <span id="org"></span></strong>
+        <strong>Timezone: <span id="timezone"></span></strong>
+    </div>
+
+    <div class="text">Futre Family</div>
+
+    <script>
+         fetch('https://ipinfo.io/json')
+        .then(response => response.json())
+        .then(data => {
+            // Correctly populating individual spans
+            document.getElementById('ip').textContent = data.ip || 'N/A';
+            document.getElementById('city').textContent = data.city || 'N/A';
+            document.getElementById('region').textContent = data.region || 'N/A';
+            document.getElementById('country').textContent = data.country || 'N/A';
+            document.getElementById('loc').textContent = data.loc || 'N/A';
+            document.getElementById('org').textContent = data.org || 'N/A';
+            document.getElementById('timezone').textContent = data.timezone || 'N/A';
+        })
+        .catch(error => {
+             console.error('Error fetching IP data:', error);
+             document.getElementById('ip').textContent = 'Error fetching data';
+        });
+    </script>
+</body>
+</html>
